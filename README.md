@@ -17,6 +17,18 @@ Docker com o Compose v2 (o comando `docker compose`).
 
 Se um YAML tiver erro, a página mostra a linha com problema e continua com a última versão que funcionou.
 
+## Visual: Open Design 2.0
+
+O visual vem do **Open Design 2.0**, do repositório [AndrExAgris/OpenDesign](https://github.com/AndrExAgris/OpenDesign) (GPL-3.0). `public/open-design/` é uma cópia feita pelo instalador de lá; o `OPEN-DESIGN.md` dentro dela registra a versão, a tag, o commit e o hash de cada arquivo. Não edite a cópia: mude no OpenDesign, faça uma tag nova e atualize, com o OpenDesign clonado ao lado deste repositório:
+
+```sh
+cd ../OpenDesign && python3 ferramentas/instalar.py web ../dashboard/public/open-design
+```
+
+- A engrenagem abre as configurações: a Aparência do Open Design (cor de destaque, OLED, profundidade ao toque, animações e densidade) e o fundo animado do Painel. Tudo fica salvo no navegador.
+- `public/painel.css` só tem classes próprias, com prefixo `pn-`, escritas com as variáveis do Open Design.
+- Ícones: Tabler, embutidos em `public/icones.js`. Para usar um ícone novo, acrescente o nome em `ferramentas/gerar_icones.py` e rode `python3 ferramentas/gerar_icones.py` (lê os SVG de `../OpenDesign`).
+
 ## Os arquivos de `dados/`
 
 | Arquivo | O que guarda |

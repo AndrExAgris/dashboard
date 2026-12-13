@@ -25,7 +25,8 @@ function h(tag, props, ...filhos) {
     }
     return el;
 }
-const icone = (nome) => h('span', { class: 'icone', 'aria-hidden': 'true' }, nome);
+// Ícones Tabler embutidos (icones.js, gerado de ../OpenDesign por ferramentas/gerar_icones.py)
+const icone = (nome) => svgIcone(nome);
 
 const normalizar = (t) => String(t || '').toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
@@ -39,13 +40,13 @@ function mostrarAviso(painel, texto, tipo = 'erro') {
     const alvo = $(`[data-aviso="${painel}"]`);
     alvo.replaceChildren();
     if (!texto) return;
-    alvo.append(h('div', { class: 'alerta', 'data-tipo': tipo, role: 'status' },
-        icone(tipo === 'erro' ? 'error' : 'warning'),
+    alvo.append(h('div', { class: 'aviso', 'data-tipo': tipo, role: 'status' },
+        icone(tipo === 'erro' ? 'alert-circle' : 'alert-triangle'),
         h('div', null, h('p', null, texto))));
 }
 
 function vazio(nomeIcone, titulo, texto) {
-    return h('div', { class: 'vazio' }, icone(nomeIcone), h('strong', null, titulo), texto ? h('p', { class: 'pequeno' }, texto) : null);
+    return h('div', { class: 'vazio' }, icone(nomeIcone), h('strong', null, titulo), texto ? h('p', null, texto) : null);
 }
 
 /* Ícone: URL de imagem, emoji ou a primeira letra do nome */
@@ -54,13 +55,13 @@ function miniatura(item, nome) {
     if (/^(https?:|\/|data:)/.test(fonte)) {
         const img = h('img', { src: fonte, alt: '', loading: 'lazy' });
         img.addEventListener('error', () => img.replaceWith(String(nome || '?').charAt(0).toUpperCase()), { once: true });
-        return h('span', { class: 'miniatura' }, img);
+        return h('span', { class: 'pn-miniatura' }, img);
     }
-    return h('span', { class: 'miniatura', 'aria-hidden': 'true' }, fonte || String(nome || '?').charAt(0).toUpperCase());
+    return h('span', { class: 'pn-miniatura', 'aria-hidden': 'true' }, fonte || String(nome || '?').charAt(0).toUpperCase());
 }
 
 const etiquetas = (tags) => (Array.isArray(tags) && tags.length
-    ? h('div', { class: 'etiquetas' }, tags.map((t) => h('span', { class: 'etiqueta' }, t)))
+    ? h('div', { class: 'pn-etiquetas' }, tags.map((t) => h('span', { class: 'etiqueta' }, t)))
     : null);
 
 /* ---------- Abas ---------- */
@@ -128,10 +129,10 @@ let estados = {};
 
 function pontoDeEstado(chave) {
     const e = estados[chave];
-    if (!e) return h('span', { class: 'estado', title: 'Ainda não testado' }, h('span', { class: 'so-leitor' }, 'Ainda não testado'));
+    if (!e) return h('span', { class: 'pn-estado', title: 'Ainda não testado' }, h('span', { class: 'sr-only' }, 'Ainda não testado'));
     return e.online
-        ? h('span', { class: 'estado', 'data-estado': 'on', title: e.ms != null ? `Respondeu em ${e.ms} ms` : 'No ar' }, 'No ar')
-        : h('span', { class: 'estado', 'data-estado': 'off', title: e.motivo ? `Sem resposta (${e.motivo})` : 'Sem resposta' }, 'Sem resposta');
+        ? h('span', { class: 'pn-estado', 'data-estado': 'on', title: e.ms != null ? `Respondeu em ${e.ms} ms` : 'No ar' }, 'No ar')
+        : h('span', { class: 'pn-estado', 'data-estado': 'off', title: e.motivo ? `Sem resposta (${e.motivo})` : 'Sem resposta' }, 'Sem resposta');
 }
 
 async function atualizarEstados() {
@@ -156,13 +157,13 @@ function resumirServicos() {
 
 function cartaoServico(s) {
     const chave = chaveServico(s);
-    return h('a', { class: 'cartao cartao-interativo servico', href: escolherUrl(s), target: '_blank', rel: 'noopener noreferrer' },
+    return h('a', { class: 'painel painel-interativo pn-servico', href: escolherUrl(s), target: '_blank', rel: 'noopener noreferrer' },
         miniatura(s, s.name),
         h('div', { style: 'min-width: 0' },
-            h('div', { class: 'servico-topo' },
+            h('div', { class: 'pn-servico-topo' },
                 h('h2', null, s.name),
                 h('span', { 'data-estado-de': chave }, pontoDeEstado(chave))),
-            s.descricao ? h('p', { class: 'servico-descricao' }, s.descricao) : null,
+            s.descricao ? h('p', { class: 'pn-servico-descricao' }, s.descricao) : null,
             etiquetas(s.tags)));
 }
 
@@ -174,10 +175,10 @@ async function carregarServidor() {
         mostrarAviso('servidor', erro ? `O dashboard.yaml tem um erro (${erro}). Mostrando a última versão que funcionou.` : null);
         lista.replaceChildren(...(servicos.length
             ? servicos.map(cartaoServico)
-            : [vazio('dns', 'Nenhum serviço cadastrado', 'Adicione serviços no dashboard.yaml, na pasta dados.')]));
+            : [vazio('server', 'Nenhum serviço cadastrado', 'Adicione serviços no dashboard.yaml, na pasta dados.')]));
         resumirServicos();
     } catch (e) {
-        lista.replaceChildren(vazio('cloud_off', 'Não consegui carregar os serviços', e.message));
+        lista.replaceChildren(vazio('cloud-off', 'Não consegui carregar os serviços', e.message));
     }
     lista.removeAttribute('aria-busy');
 }
@@ -249,13 +250,13 @@ function desenharDiscos(discos) {
     const chave = discos.map((d) => d.nome).join('|');
     if (chave !== chaveDiscos) {
         chaveDiscos = chave;
-        const cores = ['var(--cor-dado-5)', 'var(--cor-dado-3)', 'var(--cor-dado-2)', 'var(--cor-dado-4)'];
-        caixa.replaceChildren(...discos.map((d, i) => h('div', { class: 'medida', 'data-disco': d.nome },
-            h('div', { class: 'medida-topo' },
-                h('span', { class: 'medida-nome' }, icone('hard_drive'), d.nome),
-                h('span', { class: 'medida-valor', 'data-disco-texto': '' })),
-            h('div', { class: 'barra', style: `--cor-barra: ${cores[i % cores.length]}` }, h('span')),
-            h('p', { class: 'medida-aviso', 'data-disco-aviso': '', hidden: true }))));
+        const cores = ['var(--primitive-chart-categorical-5)', 'var(--primitive-chart-categorical-3)', 'var(--primitive-chart-categorical-4)', 'var(--primitive-chart-categorical-6)'];
+        caixa.replaceChildren(...discos.map((d, i) => h('div', { class: 'pn-medida', 'data-disco': d.nome },
+            h('div', { class: 'pn-medida-topo' },
+                h('span', { class: 'pn-medida-nome' }, icone('database'), d.nome),
+                h('span', { class: 'pn-medida-valor', 'data-disco-texto': '' })),
+            h('div', { class: 'pn-barra', style: `--cor-barra: ${cores[i % cores.length]}` }, h('span')),
+            h('p', { class: 'pn-medida-aviso', 'data-disco-aviso': '', hidden: true }))));
     }
     discos.forEach((d) => {
         const bloco = $$('[data-disco]', caixa).find((b) => b.dataset.disco === d.nome);
@@ -264,7 +265,7 @@ function desenharDiscos(discos) {
         const aviso = $('[data-disco-aviso]', bloco);
         if (d.erro) {
             texto.textContent = 'Indisponível';
-            preencherBarra($('.barra', bloco), 0);
+            preencherBarra($('.pn-barra', bloco), 0);
             aviso.textContent = d.erro;
             aviso.dataset.tipo = 'erro';
             aviso.hidden = false;
@@ -272,7 +273,7 @@ function desenharDiscos(discos) {
         }
         texto.textContent = `${formatarTamanho(d.usado)} de ${formatarTamanho(d.total)}`;
         texto.title = `${num(d.percentual)}% usado, ${formatarTamanho(d.livre)} livres`;
-        preencherBarra($('.barra', bloco), d.percentual);
+        preencherBarra($('.pn-barra', bloco), d.percentual);
         aviso.textContent = d.aviso || '';
         delete aviso.dataset.tipo;
         aviso.hidden = !d.aviso;
@@ -354,26 +355,26 @@ function cartaoProjeto(p) {
     const url = temUrl ? escolherUrl(p) : null;
     const chave = chaveProjeto(p);
     const nome = url
-        ? h('a', { class: 'projeto-link', href: url, target: '_blank', rel: 'noopener noreferrer' }, p.nome)
+        ? h('a', { class: 'pn-projeto-link', href: url, target: '_blank', rel: 'noopener noreferrer' }, p.nome)
         : p.nome;
     const repo = p.repo
         ? h('a', {
-            class: 'botao botao-fantasma',
+            class: 'botao botao-terciario',
             href: /^https?:/.test(p.repo) ? p.repo : `https://github.com/${p.repo}`,
             target: '_blank',
             rel: 'noopener noreferrer'
         }, icone('code'), 'Código')
         : null;
-    return h('article', { class: 'cartao projeto' },
-        h('div', { class: 'projeto-topo' },
+    return h('article', { class: 'painel pn-projeto' },
+        h('div', { class: 'pn-projeto-topo' },
             miniatura(p, p.nome),
             h('h3', null, nome),
             temUrl ? h('span', { 'data-estado-de': chave }, pontoDeEstado(chave)) : null),
-        p.descricao ? h('p', { class: 'projeto-descricao' }, p.descricao) : null,
+        p.descricao ? h('p', { class: 'pn-projeto-descricao' }, p.descricao) : null,
         etiquetas(p.tags),
-        (repo || !temUrl) ? h('div', { class: 'projeto-rodape' },
+        (repo || !temUrl) ? h('div', { class: 'pn-projeto-rodape' },
             repo,
-            temUrl ? null : h('span', { class: 'projeto-sem-link' }, 'Ainda sem endereço')) : null);
+            temUrl ? null : h('span', { class: 'pn-projeto-sem-link' }, 'Ainda sem endereço')) : null);
 }
 
 function desenharProjetos() {
@@ -382,7 +383,7 @@ function desenharProjetos() {
     const visiveis = projetos.filter((p) => !termo || normalizar([p.nome, p.descricao, ...(p.tags || [])].join(' ')).includes(termo));
 
     if (!projetos.length) {
-        caixa.replaceChildren(vazio('construction', 'Nenhum projeto cadastrado', 'Adicione projetos no projetos.yaml, na pasta dados.'));
+        caixa.replaceChildren(vazio('tool', 'Nenhum projeto cadastrado', 'Adicione projetos no projetos.yaml, na pasta dados.'));
         return;
     }
     if (!visiveis.length) {
@@ -390,7 +391,7 @@ function desenharProjetos() {
         return;
     }
 
-    caixa.replaceChildren(h('div', { class: 'grade projetos' }, visiveis.map(cartaoProjeto)));
+    caixa.replaceChildren(h('div', { class: 'grade-auto pn-projetos' }, visiveis.map(cartaoProjeto)));
 }
 
 async function carregarProjetos() {
@@ -401,7 +402,7 @@ async function carregarProjetos() {
         mostrarAviso('projetos', erro ? `O projetos.yaml tem um erro (${erro}). Mostrando a última versão que funcionou.` : null);
         desenharProjetos();
     } catch (e) {
-        caixa.replaceChildren(vazio('cloud_off', 'Não consegui carregar os projetos', e.message));
+        caixa.replaceChildren(vazio('cloud-off', 'Não consegui carregar os projetos', e.message));
     }
     caixa.removeAttribute('aria-busy');
 }
@@ -421,11 +422,11 @@ function abrirTodos(itens, nomeLista) {
 function itemFavorito(item) {
     const img = h('img', { src: favicon(item.url), alt: '', loading: 'lazy' });
     img.addEventListener('error', () => { img.style.visibility = 'hidden'; }, { once: true });
-    return h('a', { class: 'fav', href: item.url, target: '_blank', rel: 'noopener noreferrer' },
+    return h('a', { class: 'pn-fav', href: item.url, target: '_blank', rel: 'noopener noreferrer' },
         img,
         h('span', null,
-            h('span', { class: 'fav-titulo' }, item.title),
-            item.tags && item.tags.length ? h('span', { class: 'fav-tags' }, item.tags.join(', ')) : null));
+            h('span', { class: 'pn-fav-titulo' }, item.title),
+            item.tags && item.tags.length ? h('span', { class: 'pn-fav-tags' }, item.tags.join(', ')) : null));
 }
 
 let categorias = [];
@@ -452,18 +453,18 @@ function desenharFavoritos() {
         return;
     }
 
-    caixa.replaceChildren(...filtradas.map((cat) => h('section', { class: 'cartao categoria' },
+    caixa.replaceChildren(...filtradas.map((cat) => h('section', { class: 'painel pn-categoria' },
         h('h2', null, cat.name),
-        cat.lists.map((l) => h('div', { class: 'lista-fav' },
-            h('div', { class: 'lista-fav-topo' },
+        cat.lists.map((l) => h('div', { class: 'pn-lista-fav' },
+            h('div', { class: 'pn-lista-fav-topo' },
                 h('h3', null, l.name),
                 h('button', {
-                    class: 'botao botao-fantasma botao-icone',
+                    class: 'botao botao-terciario botao-icone',
                     type: 'button',
                     title: `Abrir todos os links de ${l.name}`,
                     'aria-label': `Abrir todos os links de ${l.name}`,
                     onclick: () => abrirTodos(l.items, l.name)
-                }, icone('open_in_new'))),
+                }, icone('external-link'))),
             l.items.map(itemFavorito))))));
 }
 
@@ -475,7 +476,7 @@ async function carregarFavoritos() {
         mostrarAviso('favoritos', erro ? `O bookmarks.yaml tem um erro (${erro}). Mostrando a última versão que funcionou.` : null);
         desenharFavoritos();
     } catch (e) {
-        caixa.replaceChildren(vazio('cloud_off', 'Não consegui carregar os favoritos', e.message));
+        caixa.replaceChildren(vazio('cloud-off', 'Não consegui carregar os favoritos', e.message));
     }
     caixa.removeAttribute('aria-busy');
 }
@@ -486,7 +487,7 @@ $('[data-busca="favoritos"]').addEventListener('input', () => {
     esperaBusca = setTimeout(desenharFavoritos, 150);
 });
 
-/* ---------- Fundo, tema e configurações ---------- */
+/* ---------- Fundo animado (opção do Painel; a Aparência é a do Open Design) ---------- */
 
 const CHAVE_FUNDO = 'painel:fundo';
 
@@ -498,7 +499,7 @@ async function aplicarFundo() {
     const ligado = fundoLigado();
     document.documentElement.dataset.fundo = ligado ? 'sim' : 'nao';
     $('[data-pref-fundo]').checked = ligado;
-    const fundo = $('.fundo');
+    const fundo = $('.pn-fundo');
     if (!ligado || fundo.style.backgroundImage) return;
     try {
         const imagens = await buscarJson('/api/fundos');
@@ -511,10 +512,6 @@ $('[data-pref-fundo]').addEventListener('change', (ev) => {
     aplicarFundo();
 });
 
-const dialogo = $('[data-config]');
-$('[data-abrir-config]').addEventListener('click', () => dialogo.showModal());
-$('[data-fechar-config]').addEventListener('click', () => dialogo.close());
-dialogo.addEventListener('click', (ev) => { if (ev.target === dialogo) dialogo.close(); });
 
 /* ---------- Início ---------- */
 

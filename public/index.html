@@ -1,90 +1,99 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-paleta="sobria">
+<html lang="pt-BR" data-familia="orange" data-superficie="padrao" data-od-toque="afunda" data-densidade="equilibrada" data-od-chave="painel">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Painel</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23f76b15'%3E%3Crect x='3' y='3' width='8' height='10' rx='1.5'/%3E%3Crect x='13' y='3' width='8' height='6' rx='1.5'/%3E%3Crect x='13' y='11' width='8' height='10' rx='1.5'/%3E%3Crect x='3' y='15' width='8' height='6' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="brasa/base.css">
-<script src="brasa/base.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23E85D02'%3E%3Crect x='3' y='3' width='8' height='10' rx='1.5'/%3E%3Crect x='13' y='3' width='8' height='6' rx='1.5'/%3E%3Crect x='13' y='11' width='8' height='10' rx='1.5'/%3E%3Crect x='3' y='15' width='8' height='6' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
+<!-- Open Design 2.0 (github.com/AndrExAgris/OpenDesign): cópia em open-design/, feita pelo instalador de lá (não editar), nesta ordem -->
+<link rel="stylesheet" href="open-design/tokens/tokens.css">
+<link rel="stylesheet" href="open-design/componentes/open-design.css">
+<script src="open-design/componentes/open-design.js"></script>
 <link rel="stylesheet" href="painel.css">
+<script src="icones.js"></script>
 <script src="app.js" defer></script>
 </head>
 <body>
 <a class="pular-conteudo botao" href="#conteudo">Ir para o conteúdo</a>
-<div class="fundo" aria-hidden="true"></div>
+<div class="pn-fundo" aria-hidden="true"></div>
 
-<header class="cabecalho">
-  <div class="cabecalho-conteudo container-total">
-    <a class="marca" href="#servidor">
-      <span class="icone icone-cheio" aria-hidden="true">dashboard</span>
-      <span data-titulo>Painel</span>
-    </a>
-    <nav class="nav-topo rolagem-x" aria-label="Seções">
-      <a class="nav-item" href="#servidor" data-aba="servidor"><span class="icone" aria-hidden="true">dns</span> Servidor</a>
-      <a class="nav-item" href="#projetos" data-aba="projetos"><span class="icone" aria-hidden="true">construction</span> Projetos</a>
-      <a class="nav-item" href="#favoritos" data-aba="favoritos"><span class="icone" aria-hidden="true">bookmarks</span> Favoritos</a>
-    </nav>
-    <div class="linha empurra acoes">
-      <button class="botao botao-fantasma botao-icone" type="button" data-abrir-config aria-label="Configurações">
-        <span class="icone" aria-hidden="true">tune</span>
-      </button>
+<div class="topo-site">
+  <header class="barra-superior">
+    <div class="contexto"><a class="marca" href="#servidor"><svg class="icone" data-i="layout-dashboard"></svg> <span data-titulo>Painel</span></a></div>
+    <button class="botao botao-terciario botao-icone" type="button" data-od-alternar="config" aria-label="Configurações" title="Configurações" aria-haspopup="dialog" aria-expanded="false"><svg class="icone" data-i="settings"></svg></button>
+  </header>
+  <nav class="abas" aria-label="Seções">
+    <a class="aba" href="#servidor" data-aba="servidor"><svg class="icone" data-i="server"></svg> Servidor</a>
+    <a class="aba" href="#projetos" data-aba="projetos"><svg class="icone" data-i="tool"></svg> Projetos</a>
+    <a class="aba" href="#favoritos" data-aba="favoritos"><svg class="icone" data-i="bookmarks"></svg> Favoritos</a>
+  </nav>
+  <!-- Configurações: a Aparência do Open Design primeiro, depois o fundo animado do Painel -->
+  <div class="flutuante menu-configuracoes" id="config" data-od-painel data-od-telas role="dialog" aria-label="Configurações" hidden>
+    <div class="config-cabecalho"><button class="botao botao-terciario botao-icone" type="button" data-od-voltar data-od-voltar-auto hidden aria-label="Voltar" title="Voltar"><svg class="icone" data-i="arrow-left"></svg></button><h2 data-od-titulo-tela>Configurações</h2></div>
+    <div data-od-tela="cfg-inicio" data-od-titulo="Configurações">
+      <div class="lista-config" data-od-linha-aparencia="cfg-aparencia"></div>
+      <div class="config-grupo"><span class="rotulo">Painel</span>
+        <div class="lista-config">
+          <label class="linha-config"><svg class="icone" data-i="photo"></svg><span class="linha-texto"><span class="linha-titulo">Fundo animado</span><span class="linha-descricao">Uma das cenas em pixel art, sorteada a cada visita</span></span><input type="checkbox" class="interruptor" role="switch" data-pref-fundo></label>
+        </div>
+      </div>
     </div>
+    <div data-od-tela="cfg-aparencia" data-od-titulo="Aparência" data-od-aparencia hidden></div>
   </div>
-</header>
+</div>
 
-<main class="container" id="conteudo">
+<main class="conteudo pn-principal" id="conteudo">
 
   <!-- Servidor: serviços + monitor -->
   <section data-painel="servidor" aria-labelledby="t-servidor">
-    <div class="servidor">
+    <div class="pn-servidor">
       <div>
-        <div class="painel-cabecalho">
+        <div class="pn-cabecalho">
           <h1 id="t-servidor">Servidor</h1>
-          <span class="pequeno texto-3" data-resumo-servicos></span>
+          <span class="pn-resumo" data-resumo-servicos></span>
         </div>
         <div data-aviso="servidor"></div>
-        <div class="grade servicos" data-lista-servicos aria-busy="true"></div>
+        <div class="grade-auto pn-servicos" data-lista-servicos aria-busy="true"></div>
       </div>
 
-      <aside class="cartao monitor" aria-labelledby="t-monitor">
-        <div class="monitor-topo">
+      <aside class="painel pn-monitor" aria-labelledby="t-monitor">
+        <div class="pn-monitor-topo">
           <h2 id="t-monitor">Monitor</h2>
-          <span class="conexao" data-conexao="conectando">Conectando</span>
+          <span class="pn-conexao" data-conexao="conectando">Conectando</span>
         </div>
 
-        <div class="medida">
-          <div class="medida-topo">
-            <span class="medida-nome"><span class="icone" aria-hidden="true">developer_board</span> CPU</span>
-            <span class="medida-valor"><span data-cpu-temp></span><span data-cpu-uso>0%</span></span>
+        <div class="pn-medida">
+          <div class="pn-medida-topo">
+            <span class="pn-medida-nome"><svg class="icone" data-i="cpu"></svg> CPU</span>
+            <span class="pn-medida-valor"><span data-cpu-temp></span><span data-cpu-uso>0%</span></span>
           </div>
-          <div class="barra" data-barra="cpu"><span></span></div>
-          <svg class="grafico" data-grafico="cpu" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="pn-barra" data-barra="cpu"><span></span></div>
+          <svg class="pn-grafico" data-grafico="cpu" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg>
         </div>
 
-        <div class="medida">
-          <div class="medida-topo">
-            <span class="medida-nome"><span class="icone" aria-hidden="true">memory</span> Memória</span>
-            <span class="medida-valor" data-ram-texto>0 GB de 0 GB</span>
+        <div class="pn-medida">
+          <div class="pn-medida-topo">
+            <span class="pn-medida-nome"><svg class="icone" data-i="memory"></svg> Memória</span>
+            <span class="pn-medida-valor" data-ram-texto>0 GB de 0 GB</span>
           </div>
-          <div class="barra" data-barra="ram" style="--cor-barra: var(--cor-acento-2)"><span></span></div>
+          <div class="pn-barra" data-barra="ram" style="--cor-barra: var(--secundaria)"><span></span></div>
         </div>
 
-        <div class="discos" data-discos></div>
+        <div class="pn-discos" data-discos></div>
 
-        <div class="medida">
-          <div class="medida-topo">
-            <span class="medida-nome"><span class="icone" aria-hidden="true">lan</span> Rede</span>
-            <span class="medida-valor">
-              <span class="seta-rede" data-sentido="baixa" title="Download">↓ <span data-rede-down>0 B/s</span></span>
-              <span class="seta-rede" data-sentido="sobe" title="Upload">↑ <span data-rede-up>0 B/s</span></span>
+        <div class="pn-medida">
+          <div class="pn-medida-topo">
+            <span class="pn-medida-nome"><svg class="icone" data-i="network"></svg> Rede</span>
+            <span class="pn-medida-valor">
+              <span class="pn-seta-rede" data-sentido="baixa" title="Download">↓ <span data-rede-down>0 B/s</span></span>
+              <span class="pn-seta-rede" data-sentido="sobe" title="Upload">↑ <span data-rede-up>0 B/s</span></span>
             </span>
           </div>
-          <svg class="grafico grafico-rede" data-grafico="rede" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg>
-          <p class="medida-aviso" data-rede-aviso hidden></p>
+          <svg class="pn-grafico pn-grafico-rede" data-grafico="rede" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <p class="pn-medida-aviso" data-rede-aviso hidden></p>
         </div>
 
-        <div class="monitor-rodape">
+        <div class="pn-monitor-rodape">
           <span data-ligado-ha></span>
           <span data-interfaces></span>
         </div>
@@ -94,12 +103,12 @@
 
   <!-- Projetos -->
   <section data-painel="projetos" aria-labelledby="t-projetos" hidden>
-    <div class="painel-cabecalho">
+    <div class="pn-cabecalho">
       <h1 id="t-projetos">Projetos</h1>
-      <label class="busca">
-        <span class="so-leitor">Buscar projetos</span>
-        <span class="icone" aria-hidden="true">search</span>
-        <input class="campo" type="search" placeholder="Buscar por nome ou tag" data-busca="projetos" autocomplete="off">
+      <label class="busca pn-busca">
+        <span class="sr-only">Buscar projetos</span>
+        <svg class="icone" data-i="search"></svg>
+        <input class="entrada" type="search" placeholder="Buscar por nome ou tag" data-busca="projetos" autocomplete="off">
       </label>
     </div>
     <div data-aviso="projetos"></div>
@@ -108,71 +117,18 @@
 
   <!-- Favoritos -->
   <section data-painel="favoritos" aria-labelledby="t-favoritos" hidden>
-    <div class="painel-cabecalho">
+    <div class="pn-cabecalho">
       <h1 id="t-favoritos">Favoritos</h1>
-      <label class="busca">
-        <span class="so-leitor">Buscar favoritos</span>
-        <span class="icone" aria-hidden="true">search</span>
-        <input class="campo" type="search" placeholder="Buscar por título, tag ou categoria" data-busca="favoritos" autocomplete="off">
+      <label class="busca pn-busca">
+        <span class="sr-only">Buscar favoritos</span>
+        <svg class="icone" data-i="search"></svg>
+        <input class="entrada" type="search" placeholder="Buscar por título, tag ou categoria" data-busca="favoritos" autocomplete="off">
       </label>
     </div>
     <div data-aviso="favoritos"></div>
-    <div class="favoritos" data-lista-favoritos aria-busy="true"></div>
+    <div class="pn-favoritos" data-lista-favoritos aria-busy="true"></div>
   </section>
 
 </main>
-
-<!-- Configurações: a mesma tela do Brasa, mais o fundo animado -->
-<dialog class="dialogo dialogo-config" data-config aria-labelledby="t-config">
-  <div class="dialogo-topo">
-    <h2 id="t-config">Configurações</h2>
-    <button class="botao botao-fantasma botao-icone" type="button" data-fechar-config aria-label="Fechar">
-      <span class="icone" aria-hidden="true">close</span>
-    </button>
-  </div>
-
-  <h3 class="lista-rotulo">Aparência</h3>
-  <div class="lista">
-    <div class="config-linha">
-      <span class="rotulo" id="r-tema">Tema</span>
-      <div class="segmentado" role="radiogroup" aria-labelledby="r-tema">
-        <label><input type="radio" name="tema" value="escuro" data-pref="tema"><span><span class="icone" aria-hidden="true">dark_mode</span> Escuro</span></label>
-        <label><input type="radio" name="tema" value="claro" data-pref="tema"><span><span class="icone" aria-hidden="true">light_mode</span> Claro</span></label>
-        <label><input type="radio" name="tema" value="sistema" data-pref="tema"><span><span class="icone" aria-hidden="true">contrast</span> Sistema</span></label>
-      </div>
-    </div>
-    <div class="config-linha">
-      <span class="rotulo" id="r-paleta">Paleta</span>
-      <div class="segmentado" role="radiogroup" aria-labelledby="r-paleta">
-        <label><input type="radio" name="paleta" value="sobria" data-pref="paleta"><span>Sóbria</span></label>
-        <label><input type="radio" name="paleta" value="mare" data-pref="paleta"><span>Maré</span></label>
-        <label><input type="radio" name="paleta" value="ametista" data-pref="paleta"><span>Ametista</span></label>
-      </div>
-    </div>
-    <div class="config-linha">
-      <span class="rotulo" id="r-dens">Densidade</span>
-      <div class="segmentado" role="radiogroup" aria-labelledby="r-dens">
-        <label><input type="radio" name="densidade" value="compacta" data-pref="densidade"><span>Compacta</span></label>
-        <label><input type="radio" name="densidade" value="normal" data-pref="densidade"><span>Normal</span></label>
-        <label><input type="radio" name="densidade" value="arejada" data-pref="densidade"><span>Arejada</span></label>
-      </div>
-    </div>
-    <div class="config-linha">
-      <span class="rotulo" id="r-fonte">Tamanho do texto</span>
-      <div class="segmentado" role="radiogroup" aria-labelledby="r-fonte">
-        <label><input type="radio" name="fonte" value="p" data-pref="fonte"><span>Menor</span></label>
-        <label><input type="radio" name="fonte" value="m" data-pref="fonte"><span>Padrão</span></label>
-        <label><input type="radio" name="fonte" value="g" data-pref="fonte"><span>Maior</span></label>
-      </div>
-    </div>
-  </div>
-
-  <h3 class="lista-rotulo">Fundo e acessibilidade</h3>
-  <ul class="lista">
-    <li><label class="lista-item"><span class="icone" aria-hidden="true">wallpaper</span><span class="lista-texto"><span class="lista-titulo">Fundo animado</span><span class="lista-descricao">Uma das cenas em pixel art, sorteada a cada visita</span></span><input type="checkbox" class="interruptor" role="switch" data-pref-fundo></label></li>
-    <li><label class="lista-item"><span class="icone" aria-hidden="true">motion_photos_off</span><span class="lista-texto"><span class="lista-titulo">Reduzir animações</span><span class="lista-descricao">Desliga transições e rolagem suave</span></span><input type="checkbox" class="interruptor" role="switch" data-pref="movimento" data-ligado="reduzido" data-desligado="sistema"></label></li>
-    <li><button class="lista-item" type="button" data-restaurar-preferencias><span class="icone" aria-hidden="true">restart_alt</span><span class="lista-texto"><span class="lista-titulo">Restaurar padrões</span><span class="lista-descricao">Volta tema, paleta, densidade e texto ao padrão</span></span><span></span></button></li>
-  </ul>
-</dialog>
 </body>
 </html>

@@ -47,6 +47,7 @@
   --altura-botao-grande: 56px;
   --escala-pressionado: 0.98;
   --duracao-toque: 100ms;
+  --atraso-navegacao: 100ms; /* toque que leva a outra tela: o pressionado fica visível por pelo menos isto (6.3) */
   --atraso-carregando: 150ms;
 }
 
@@ -149,8 +150,8 @@ code, kbd, samp, .mono { font-family: var(--font-codigo); }
    só a sombra de relevo some. Nada se move, nenhuma borda aparece. */
 .botao::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: currentColor; opacity: 0; transition: opacity var(--duracao-rapida) var(--curva); }
 @media (hover: hover) { .botao:hover::after { opacity: var(--opacidade-hover); } }
-.botao:active::after { opacity: var(--opacidade-pressionado); }
-.botao:active { box-shadow: none; }
+.botao:is(:active, .od-pressionado)::after { opacity: var(--opacidade-pressionado); }
+.botao:is(:active, .od-pressionado) { box-shadow: none; }
 .botao-primario { --b-fundo: var(--primaria); --b-texto: var(--primaria-sobre); --b-borda: transparent; font-weight: 600; }
 .botao-terciario { --b-fundo: transparent; --b-borda: transparent; --b-relevo: none; --b-texto: var(--texto); }
 .botao-destrutivo { --b-fundo: transparent; --b-texto: var(--erro-texto); --b-borda: var(--erro); --b-relevo: none; }
@@ -320,7 +321,7 @@ code, kbd, samp, .mono { font-family: var(--font-codigo); }
 .nav-inferior a[aria-current="page"] .icone-repouso:not(:only-of-type) { display: none; }
 .marca-icone { position: relative; display: grid; place-items: center; width: 56px; height: 30px; border-radius: var(--raio-total); transition: background var(--duracao) var(--curva); }
 @media (hover: hover) { .nav-inferior a:hover .marca-icone { background: var(--sobreposicao-hover); } .nav-inferior a[aria-current="page"]:hover .marca-icone { background: var(--primaria-fundo); } }
-.nav-inferior a:active .marca-icone { background: var(--sobreposicao-pressionado); }
+.nav-inferior a:is(:active, .od-pressionado) .marca-icone { background: var(--sobreposicao-pressionado); }
 /* Contador: número de novidades no destino. Vazio, vira um ponto. Leve o total também em texto para leitores de tela. */
 .contador { position: absolute; top: -2px; left: calc(50% + 4px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--raio-total); background: var(--erro); color: var(--erro-sobre); font: 600 11px/18px var(--font-interface); font-variant-numeric: tabular-nums; text-align: center; box-shadow: 0 0 0 2px var(--superficie); pointer-events: none; }
 .contador:empty { min-width: 0; width: 8px; height: 8px; padding: 0; top: 2px; left: calc(50% + 8px); }
@@ -541,7 +542,7 @@ dialog.folha-inferior[open] { animation: od-folha-subir var(--duracao-lenta) var
   background: var(--texto-2); transition: left var(--duracao) var(--curva), top var(--duracao) var(--curva), width var(--duracao) var(--curva), height var(--duracao) var(--curva), background var(--duracao) var(--curva), box-shadow var(--duracao-rapida) var(--curva);
 }
 @media (hover: hover) { .interruptor:hover::after { box-shadow: 0 0 0 7px var(--sobreposicao-hover); } }
-.interruptor:active::after { box-shadow: 0 0 0 7px var(--sobreposicao-pressionado); }
+.interruptor:is(:active, .od-pressionado)::after { box-shadow: 0 0 0 7px var(--sobreposicao-pressionado); }
 .interruptor:checked { background: var(--primaria); box-shadow: none; }
 .interruptor:checked::after { top: 3px; left: 21px; width: 20px; height: 20px; background: var(--primaria-sobre); }
 .interruptor:disabled { background: var(--superficie-sutil); box-shadow: inset 0 0 0 1.5px var(--borda); cursor: not-allowed; }
@@ -561,7 +562,7 @@ dialog.folha-inferior[open] { animation: od-folha-subir var(--duracao-lenta) var
 .linha-config + .linha-config::before { content: ""; position: absolute; top: 0; left: var(--e-4); right: 0; height: var(--borda-fina); background: var(--borda); }
 .linha-config:has(> .icone:first-child) + .linha-config::before, .lista-config:has(.linha-config > .icone:first-child) .linha-config + .linha-config::before { left: calc(var(--e-4) + 20px + var(--e-3)); }
 @media (hover: hover) { .linha-config:is(a, button, label):hover { background: var(--sobreposicao-hover); } }
-.linha-config:is(a, button, label):active { background: var(--sobreposicao-pressionado); }
+.linha-config:is(a, button, label):is(:active, .od-pressionado) { background: var(--sobreposicao-pressionado); }
 .linha-config > .icone { width: 20px; height: 20px; color: var(--texto-2); }
 .linha-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .linha-titulo { font-weight: 500; }
@@ -940,7 +941,7 @@ meter.progresso:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--e
 .cartao-atalho-canto { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; color: color-mix(in oklab, var(--cor-categoria-efetiva) 70%, var(--texto)); opacity: 0.85; }
 .cartao-atalho-canto .icone { width: 16px; height: 16px; }
 @media (hover: hover) { .cartao-atalho:hover { background-image: linear-gradient(var(--sobreposicao-hover), var(--sobreposicao-hover)); } }
-.cartao-atalho:active { background-image: linear-gradient(var(--sobreposicao-pressionado), var(--sobreposicao-pressionado)); box-shadow: none; }
+.cartao-atalho:is(:active, .od-pressionado) { background-image: linear-gradient(var(--sobreposicao-pressionado), var(--sobreposicao-pressionado)); box-shadow: none; }
 .cartao-atalho:focus-visible { outline: none; box-shadow: 0 0 0 var(--anel-foco) color-mix(in oklch, var(--foco) 55%, transparent); }
 .cartao-atalho:disabled, .cartao-atalho[aria-disabled="true"] { opacity: 0.55; cursor: default; }
 /* Variante quadro: cartão neutro com sombra de cartão, quadro grafite em cima, nome e até 3 linhas de descrição. */
@@ -959,7 +960,7 @@ meter.progresso:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--e
 /* Atalhos pequenos (usadas por último, favoritas): 4 por linha, quadro e nome em duas linhas. */
 .atalhos-recentes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-2); }
 .atalho { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: var(--e-2) 4px; border: 0; border-radius: var(--raio-painel); background: transparent; color: var(--texto); font: inherit; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform var(--duracao-toque) var(--curva); }
-.atalho:active { background: var(--superficie); }
+.atalho:is(:active, .od-pressionado) { background: var(--superficie); }
 .atalho-nome { max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 32px; font: 500 13px/16px var(--font-interface); text-align: center; }
 /* Lista de itens com favorito (Todos os jogos, busca). */
 .lista-itens { display: flex; flex-direction: column; gap: var(--e-2); margin: 0; padding: 0; list-style: none; }
@@ -1085,9 +1086,9 @@ meter.progresso:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--e
 /* Profundidade ao toque: ligada por padrão, o controle encolhe 2% ao ser pressionado (1% nas linhas largas).
    <html data-od-toque="fixo"> desliga; com animações reduzidas ou nenhuma, também não se move. */
 :root:not([data-od-toque="fixo"], [data-movimento="reduzido"], [data-movimento="nenhum"]) :is(.botao, .linha-config, .cartao-atalho, .cartao-opcao, .chip-opcao, .atalho, .linha-item-abrir) { transition-property: background, box-shadow, transform; transition-duration: var(--duracao-toque); }
-:root:not([data-od-toque="fixo"], [data-movimento="reduzido"], [data-movimento="nenhum"]) :is(.botao, .cartao-atalho, .cartao-opcao, .chip-opcao, .atalho, .linha-item-abrir):not(:disabled):active { transform: scale(var(--escala-pressionado)); }
-:root:not([data-od-toque="fixo"], [data-movimento="reduzido"], [data-movimento="nenhum"]) .linha-config:is(a, button, label):not(:disabled):active { transform: scale(0.99); }
-:root:not([data-od-toque="fixo"], [data-movimento="reduzido"], [data-movimento="nenhum"]) .resultado-reabrir:active { transform: translateX(-50%) scale(var(--escala-pressionado)); }
+:root:not([data-od-toque="fixo"], [data-movimento="reduzido"], [data-movimento="nenhum"]) :is(.botao, .cartao-atalho, .cartao-opcao, .chip-opcao, .atalho, .linha-item-abrir):not(:disabled):is(:active, .od-pressionado) { transform: scale(var(--escala-pressionado)); }
+:root:not([data-od-toque="fixo"], [data-movimento="reduzido"], [data-movimento="nenhum"]) .linha-config:is(a, button, label):not(:disabled):is(:active, .od-pressionado) { transform: scale(0.99); }
+:root:not([data-od-toque="fixo"], [data-movimento="reduzido"], [data-movimento="nenhum"]) .resultado-reabrir:is(:active, .od-pressionado) { transform: translateX(-50%) scale(var(--escala-pressionado)); }
 
 /* ============ 39. Peças complementares ============ */
 /* Chip: filtro (aria-pressed), entrada (com botão de remover) e sugestão. Selecionado em primaria-fundo (tonal). */
@@ -1096,7 +1097,7 @@ meter.progresso:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--e
 .chip { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: var(--altura-chip); padding: 0 calc(var(--e-3) * var(--fator)); border: var(--borda-fina) solid var(--borda-controle); border-radius: var(--raio-controle); background: transparent; color: var(--texto); font: 500 14px/20px var(--font-interface); cursor: pointer; white-space: nowrap; transition: background var(--duracao-rapida) var(--curva), border-color var(--duracao-rapida) var(--curva); }
 .chip .icone { width: 16px; height: 16px; }
 @media (hover: hover) { .chip:hover { background: var(--sobreposicao-hover); } }
-.chip:active { background: var(--sobreposicao-pressionado); }
+.chip:is(:active, .od-pressionado) { background: var(--sobreposicao-pressionado); }
 .chip[aria-pressed="true"] { background: var(--primaria-fundo); border-color: transparent; color: var(--texto); }
 .chip[aria-pressed="true"] .icone { color: var(--primaria-texto); }
 .chip:disabled { color: var(--texto-desabilitado); border-color: var(--borda); cursor: not-allowed; background: transparent; }
@@ -1140,7 +1141,7 @@ meter.progresso:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--e
 .fab .icone { width: 24px; height: 24px; }
 .fab::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; transition: opacity var(--duracao-rapida) var(--curva); }
 @media (hover: hover) { .fab:hover::after { opacity: var(--opacidade-hover); } }
-.fab:active::after { opacity: var(--opacidade-pressionado); }
+.fab:is(:active, .od-pressionado)::after { opacity: var(--opacidade-pressionado); }
 /* Dica de teclado */
 kbd.tecla { display: inline-flex; align-items: center; min-width: 22px; height: 22px; padding: 0 6px; border: var(--borda-fina) solid var(--borda-controle); border-bottom-width: 2px; border-radius: var(--raio-indicador); background: var(--superficie-sutil); color: var(--texto); font: 500 12px/1 var(--font-codigo); }
 /* Campo somente leitura: legível, recebe foco, sem a cara de editável. */
@@ -1309,12 +1310,12 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
 :root .botao-primario { --b-fundo: var(--primaria); --b-texto: var(--primaria-sobre); font-weight: 600; }
 :root .botao-primario::after, :root .botao-forte::after { content: none; }
 @media (hover: hover) { :root .botao-primario:hover { --b-fundo: var(--primaria-hover); } }
-:root .botao-primario:active { --b-fundo: var(--primaria-pressionado); }
+:root .botao-primario:is(:active, .od-pressionado) { --b-fundo: var(--primaria-pressionado); }
 :root .botao-terciario { --b-fundo: transparent; --b-texto: var(--primaria-texto); }
 :root .botao-destrutivo { --b-fundo: transparent; --b-texto: var(--erro); --b-borda: var(--erro); border-width: var(--border-width-default); }
 :root .botao-destrutivo.botao-forte { --b-fundo: var(--erro); --b-texto: var(--erro-sobre); --b-borda: transparent; border-width: 0; }
 :root .botao:disabled, :root .botao[aria-disabled="true"] { --b-fundo: var(--surface-disabled); --b-texto: var(--text-disabled); --b-borda: transparent; border-width: 0; }
-:root .botao-primario:is(:disabled, [aria-disabled="true"]):hover, :root .botao-primario:is(:disabled, [aria-disabled="true"]):active { --b-fundo: var(--surface-disabled); }
+:root .botao-primario:is(:disabled, [aria-disabled="true"]):hover, :root .botao-primario:is(:disabled, [aria-disabled="true"]):is(:active, .od-pressionado) { --b-fundo: var(--surface-disabled); }
 :root .botao-terciario:disabled { --b-fundo: transparent; }
 :root .botao-icone { width: var(--altura-controle); padding: 0; }
 /* Botão de ícone sem preenchimento (setas, voltar, buscar, notificações): branco em repouso; no hover ganha a camada de
@@ -1326,7 +1327,7 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
 :root .fab:hover::after { opacity: 0; }
 :root .fab { box-shadow: var(--shadow-medium); }
 @media (hover: hover) { :root .fab:hover { background: var(--primaria-hover); } }
-:root .fab:active { background: var(--primaria-pressionado); }
+:root .fab:is(:active, .od-pressionado) { background: var(--primaria-pressionado); }
 /* Campos (8.3): 44 px no padrão, texto de 16, borda de 2 px; somente leitura diferente de desabilitado. */
 :root :is(.entrada, .selecao) { min-height: var(--altura-campo); font: var(--type-body-lg); background-color: var(--surface-base); border-width: var(--border-width-default); border-color: var(--border-control); }
 :root .area-texto { font: var(--type-body-lg); background-color: var(--surface-base); border-width: var(--border-width-default); border-color: var(--border-control); }
@@ -1373,7 +1374,7 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
 :root .cartao-atalho { background: var(--category-background, var(--container-primary-background)); box-shadow: none; color: var(--category-foreground, var(--container-primary-foreground)); }
 /* Hover e toque do cartão de categoria: a camada de estado (7.4) por cima do container. */
 @media (hover: hover) { :root .cartao-atalho:not(:disabled, [aria-disabled="true"]):hover { background-image: linear-gradient(var(--state-hover), var(--state-hover)); } }
-:root .cartao-atalho:not(:disabled, [aria-disabled="true"]):active { background-image: linear-gradient(var(--state-pressed), var(--state-pressed)); }
+:root .cartao-atalho:not(:disabled, [aria-disabled="true"]):is(:active, .od-pressionado) { background-image: linear-gradient(var(--state-pressed), var(--state-pressed)); }
 /* U14: nome de categoria inteiro; até 3 linhas no cartão (o cartão cresce), sem reticências em rótulo fixo do app. */
 :root .cartao-atalho-nome { -webkit-line-clamp: 3; }
 :root .cartao-atalho-icone { color: var(--category-accent, var(--accent-primary-foreground)); }
@@ -1467,7 +1468,7 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
 .stepper { display: inline-flex; align-items: center; gap: 0; border: var(--border-width-default) solid var(--border-control); border-radius: var(--radius-full); background: var(--surface-container); }
 .stepper button { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--accent-primary-foreground); cursor: pointer; }
 .stepper button:hover { background: var(--state-hover); }
-.stepper button:active { background: var(--state-pressed); }
+.stepper button:is(:active, .od-pressionado) { background: var(--state-pressed); }
 .stepper button:focus-visible { outline: var(--border-width-focus) solid var(--border-focus); outline-offset: calc(var(--focus-ring-offset) * -1); }
 .stepper button:disabled, .stepper button[aria-disabled="true"] { color: var(--text-disabled); background: transparent; cursor: default; }
 .stepper input { width: 4.5ch; border: 0; background: transparent; color: var(--text-primary); font: 600 var(--type-title-md); font-variant-numeric: tabular-nums; text-align: center; outline: none; -moz-appearance: textfield; }

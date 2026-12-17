@@ -3,7 +3,8 @@
    O projeto declara os padrões no <html> (data-familia, data-densidade); o que o usuário escolher fica guardado e vence o padrão.
    Preferências e atributos que elas escrevem no <html>:
      familia      orange, teal, violet...                    data-familia      (cor de destaque)
-     superficie   padrao | oled                              data-superficie   (fundo preto)
+     secundaria   teal, orange, violet...                    data-secundaria   (cor secundária, a complementar)
+     superficie   padrao | ardosia | oled                    data-superficie   (fundo: cinza, cinza azulado ou preto)
      toque        afunda | fixo                              data-od-toque     (profundidade ao toque)
      movimento    completo | reduzido | nenhum               data-movimento    (sem escolha, segue o sistema)
      densidade    compacta | equilibrada | arejada           data-densidade
@@ -14,6 +15,7 @@
   var reduzir = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var padrao = {
     familia: raiz.getAttribute('data-familia') || 'orange',
+    secundaria: raiz.getAttribute('data-secundaria') || 'teal',
     superficie: raiz.getAttribute('data-superficie') || 'padrao',
     toque: raiz.getAttribute('data-od-toque') || 'afunda',
     movimento: '',
@@ -51,6 +53,7 @@
 
   function aplicar() {
     raiz.setAttribute('data-familia', pref.familia);
+    raiz.setAttribute('data-secundaria', pref.secundaria);
     raiz.setAttribute('data-superficie', pref.superficie);
     raiz.setAttribute('data-od-toque', pref.toque);
     raiz.setAttribute('data-movimento', movimentoReal());
@@ -388,13 +391,13 @@
   /* Textos da Aparência em português e inglês, pelo lang do <html>. Página que troca de idioma chama OpenDesign.montarAparencia(true). */
   var TEXTOS = {
     pt: { familias: ['Laranja', 'Verde-petróleo', 'Violeta', 'Ameixa', 'Esmeralda', 'Samambaia', 'Cobre', 'Dourado', 'Aço', 'Grafite', 'Vinho', 'Azul abissal'],
-      destaque: 'Cor de destaque', oled: 'Modo OLED', oledDescricao: 'Fundo preto puro, que economiza bateria em telas OLED',
+      destaque: 'Cor de destaque', secundaria: 'Cor secundária', fundo: 'Fundo', cinza: 'Cinza', ardosia: 'Ardósia', oled: 'OLED',
       toque: 'Profundidade ao toque', toqueDescricao: 'Botões e cartões afundam de leve ao serem pressionados',
       animacoes: 'Animações', nenhum: 'Sem animação', reduzido: 'Reduzidas', completo: 'Completas',
       densidade: 'Densidade', compacta: 'Compacta', equilibrada: 'Padrão', arejada: 'Confortável',
       restaurar: 'Restaurar o padrão', restaurada: 'Aparência restaurada.', desfazer: 'Desfazer', aparencia: 'Aparência', resumoDensidade: 'densidade' },
     en: { familias: ['Orange', 'Teal', 'Violet', 'Plum', 'Emerald', 'Fern', 'Copper', 'Gold', 'Steel', 'Graphite', 'Wine', 'Abyssal blue'],
-      destaque: 'Accent color', oled: 'OLED mode', oledDescricao: 'Pure black background, which saves battery on OLED screens',
+      destaque: 'Accent color', secundaria: 'Secondary color', fundo: 'Background', cinza: 'Gray', ardosia: 'Slate', oled: 'OLED',
       toque: 'Press depth', toqueDescricao: 'Buttons and cards sink slightly when pressed',
       animacoes: 'Animations', nenhum: 'No animation', reduzido: 'Reduced', completo: 'Full',
       densidade: 'Density', compacta: 'Compact', equilibrada: 'Default', arejada: 'Comfortable',
@@ -411,17 +414,20 @@
     return '<label class="linha-config"><span class="linha-texto"><span class="linha-titulo">' + titulo + '</span><span class="linha-descricao">' + descricao + '</span></span>' +
       '<input class="interruptor" type="checkbox" role="switch" data-od-definir="' + chave + '=' + ligado + '" data-od-desligado="' + desligado + '"></label>';
   }
+  /* Amostras de cor de uma preferência (familia ou secundaria); padrao é o índice da família padrão em FAMILIAS. */
+  function amostras(x, rotulo, chave, padrao) {
+    return '<div class="config-grupo"><span class="rotulo">' + rotulo + ': <span data-od-valor="' + chave + '">' + x.familias[padrao] + '</span></span><div class="amostras-cor" role="group" aria-label="' + rotulo + '">' +
+      FAMILIAS.map(function (f, k) { var nome = x.familias[k]; return '<button type="button" class="amostra-cor" data-od-definir="' + chave + '=' + f + '" style="--cor:var(--primitive-color-' + f + '-action);--sobre:var(--primitive-color-' + f + '-on-action)" aria-label="' + nome + '" title="' + nome + '">' + svg(MARCA, 'icone-p') + '</button>'; }).join('') + '</div></div>';
+  }
   /* refazer: monta de novo mesmo onde já há controles (depois de trocar o lang do <html>). */
   function montarAparencia(refazer) {
     var x = tx();
     var telas = document.querySelectorAll('[data-od-aparencia]');
     for (var i = 0; i < telas.length; i++) {
       if (telas[i].children.length && refazer !== true) continue;
-      telas[i].innerHTML =
-        '<div class="config-grupo"><span class="rotulo">' + x.destaque + ': <span data-od-valor="familia">' + x.familias[0] + '</span></span><div class="amostras-cor" role="group" aria-label="' + x.destaque + '">' +
-        FAMILIAS.map(function (f, k) { var nome = x.familias[k]; return '<button type="button" class="amostra-cor" data-od-definir="familia=' + f + '" style="--cor:var(--primitive-color-' + f + '-action);--sobre:var(--primitive-color-' + f + '-on-action)" aria-label="' + nome + '" title="' + nome + '">' + svg(MARCA, 'icone-p') + '</button>'; }).join('') + '</div></div>' +
+      telas[i].innerHTML = amostras(x, x.destaque, 'familia', 0) + amostras(x, x.secundaria, 'secundaria', 1) +
+        segmentado(x.fundo, 'superficie', [['padrao', x.cinza], ['ardosia', x.ardosia], ['oled', x.oled]]) +
         '<div class="lista-config">' +
-        interruptor(x.oled, x.oledDescricao, 'superficie', 'oled', 'padrao') +
         interruptor(x.toque, x.toqueDescricao, 'toque', 'afunda', 'fixo') +
         '</div>' +
         segmentado(x.animacoes, 'movimento', [['nenhum', x.nenhum], ['reduzido', x.reduzido], ['completo', x.completo]]) +
@@ -483,6 +489,48 @@
     if (raiz.getAttribute('data-od-vibrar') === 'nao') return;
     try { if (navigator.vibrate) navigator.vibrate(typeof evento === 'string' ? (VIBRAR[evento] || 15) : evento); } catch (e) { /* sem vibração */ }
   }
+
+  /* Toque antes de navegar (6.3 da especificação). O pressionado aparece no pointerdown, no mesmo quadro (o :active do
+     navegador móvel espera para saber se é rolagem): a classe .od-pressionado repete o visual do :active.
+     Toque que leva a outra tela (link, data-od-ir, data-od-voltar ou data-od-navega) só navega depois que o pressionado
+     ficou visível por --atraso-navegacao, contado do pointerdown; quem segurou mais que isso navega na hora. */
+  var TOCAVEIS = '.botao, .cartao-atalho, .cartao-opcao, .chip, .chip-opcao, .atalho, .linha-item-abrir, .linha-config, .fab, .nav-inferior a, .stepper button, [data-od-navega]';
+  var NAVEGA = '[data-od-navega], [data-od-ir], [data-od-voltar], a[href]:not([href^="#"]):not([target]):not([download])';
+  var toque = { el: null, inicio: 0, x: 0, y: 0 };
+  function msAtrasoNavegacao() {
+    var v = parseFloat(getComputedStyle(raiz).getPropertyValue('--atraso-navegacao'));
+    return isNaN(v) ? 100 : v;
+  }
+  function soltar(el) { if (el && !el._odNavegando) el.classList.remove('od-pressionado'); }
+  document.addEventListener('pointerdown', function (e) {
+    if (e.button > 0) return;
+    var el = e.target.closest && e.target.closest(TOCAVEIS);
+    if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+    soltar(toque.el);
+    toque = { el: el, inicio: performance.now(), x: e.clientX, y: e.clientY };
+    el.classList.add('od-pressionado');
+  }, true);
+  document.addEventListener('pointermove', function (e) {
+    if (toque.el && Math.abs(e.clientX - toque.x) + Math.abs(e.clientY - toque.y) > 10) { soltar(toque.el); toque.el = null; }
+  }, true);
+  ['pointerup', 'pointercancel'].forEach(function (tipo) {
+    document.addEventListener(tipo, function () { var el = toque.el; if (el) setTimeout(function () { soltar(el); }, 0); }, true);
+  });
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest(NAVEGA);
+    if (!el || el._odLiberado || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (el._odNavegando) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    var agora = performance.now();
+    var inicio = toque.el && el.contains(toque.el) || toque.el === el ? toque.inicio : agora;
+    var falta = msAtrasoNavegacao() - (agora - inicio);
+    if (falta <= 0) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    el._odNavegando = true; el.classList.add('od-pressionado');
+    setTimeout(function () {
+      el._odNavegando = false; el._odLiberado = true;
+      try { el.click(); } finally { el._odLiberado = false; el.classList.remove('od-pressionado'); }
+    }, falta);
+  }, true);
 
   window.OpenDesign = { preferencias: copia, definir: definir, toast: toast, abrirDialogo: function (id) { abrirDialogo(typeof id === 'string' ? document.getElementById(id) : id); }, fecharDialogo: function (id, v) { fecharDialogo(typeof id === 'string' ? document.getElementById(id) : id, v); }, irPara: irPara, restaurar: restaurar, montarAparencia: function (refazer) { montarAparencia(refazer); marcar(); }, atualizarDeslizantes: function (raizEl) { deslizantes(raizEl); duplos(raizEl); }, textoSobre: tintaSobre, vibrar: vibrar };
   aplicar();
